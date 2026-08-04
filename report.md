@@ -202,7 +202,7 @@ This is the same first-order lag structure as ARX(1) — same dynamics, same ide
 
 The saturation curvature $c=140$ is fixed as a model-shape parameter, while the signal-specific span $K_{ss}$ and dynamic time constant $\tau$ are estimated from the APRBS data using least-squares optimisation — no additional experiments required.
 
-![Model benchmarking — free-run simulation comparison](../plots/02_model_benchmarking.png)
+![Model benchmarking — free-run simulation comparison](./plots/02_model_benchmarking.png)
 
 ---
 
@@ -226,19 +226,19 @@ Controller performance was evaluated under three benchmark scenarios with advers
 
 The controller drives the well from 20 % choke to a steady oil rate of **120.2 bbl/hr** with zero pressure violations throughout. The startup is deliberately gradual: the controller opens the choke in incremental steps to prevent large transient pressure drops that would violate the BHP constraint.
 
-![Scenario A — Cold Startup](../plots/03_scenario_A_Startup.png)
+![Scenario A — Cold Startup](./plots/03_scenario_A_Startup.png)
 
 #### Scenario B — Target Step Change (100 → 150 bbl/hr)
 
 A step increase from 100 to 150 bbl/hr is commanded at $t = 40$ h. The controller responds smoothly, reaching **149.2 bbl/hr** (99.5 % of target) without any constraint violation. The IAE of 503 bbl accumulates primarily during the 40-hour pre-step phase and the transition ramp, not in steady state.
 
-![Scenario B — Step Change Tracking](../plots/03_scenario_B_Target_Tracking_(Step_Change).png)
+![Scenario B — Step Change Tracking](./plots/03_scenario_B_Target_Tracking_(Step_Change).png)
 
 #### Scenario C — Infeasible Target (200 bbl/hr)
 
 When an infeasible production demand of 200 bbl/hr is requested, the controller correctly identifies that the requested rate cannot be achieved without violating pressure constraints. Rather than forcing the process into an unsafe region, it stabilises at **158.4 bbl/hr** (~79 % of the requested target) — the maximum safe production achieved by the controller under the evaluated plant conditions — while maintaining all pressures within bounds throughout the entire 200-hour simulation.
 
-![Scenario C — Infeasible Target / Graceful Degradation](../plots/03_scenario_C_Infeasible_Target_(Graceful_Degradation).png)
+![Scenario C — Infeasible Target / Graceful Degradation](./plots/03_scenario_C_Infeasible_Target_(Graceful_Degradation).png)
 
 ---
 
