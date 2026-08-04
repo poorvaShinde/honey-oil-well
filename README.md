@@ -18,7 +18,7 @@ This repository contains our submission for the Honeywell Autonomous Production 
 ## Methodology First, Real-World Generalization Second
 
 To ensure our methodology is sound, we adopted a dual-dataset strategy:
-1. **Primary Simulated Dataset:** Used to calibrate the ARX(1) physics model and benchmark the MPC in an environment identical to the hackathon's constraints.
+1. **Primary Simulated Dataset:** Used to identify and benchmark the Nonlinear ARX prediction model and validate the MPC in an environment identical to the hackathon's constraints.
 2. **Equinor Volve Dataset:** Used strictly as an honest, real-world validation set. We prove that our identification methodology can accurately capture the dynamics of a real well over 864 days, without fabricating unmeasured signals.
 
 ## Folder Structure
@@ -33,11 +33,11 @@ submission/
 │   └── scenario_C_results.csv
 ├── notebook/
 │   ├── 01_problem_and_dataset.ipynb       # EDA and Dataset Strategy
-│   ├── 02_model_benchmarking.ipynb        # ARX vs RF vs XGBoost
+│   ├── 02_model_benchmarking.ipynb        # ARX(1) vs RF vs XGBoost vs NARX
 │   └── 03_controller_and_scenarios.ipynb  # MPC Design & Scenario Runs
 ├── src/
 │   ├── surrogate_simulator.py             # The Drop-In 'Messy' Surrogate Simulator
-│   ├── predictive_controller.py           # The ARX-based Model Predictive Controller
+│   ├── predictive_controller.py           # The NARX-based Model Predictive Controller
 │   ├── scenario_runner.py                 # Evaluation, Scoring, and Export logic
 │   ├── system_identification.py           # Least-squares identification routines
 │   └── safety_constraints.py              # Centralized safety limits

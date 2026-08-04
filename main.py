@@ -6,6 +6,7 @@ Honeywell Autonomous Choke Control - Main Testing Script
  like sensor noise and model mismatches to make sure the controller is robust.
 """
 import sys
+import pandas as pd
 from pathlib import Path
 
 # Add src package directory to path
@@ -41,7 +42,6 @@ def run_evaluation_suite():
         scenario_metrics[key] = res_summary
         
         # Save the results of this run so we have them for the final submission
-        import pandas as pd
         out_path = Path(__file__).resolve().parent / "data" / f"scenario_{key}_results.csv"
         pd.DataFrame(log_rec).to_csv(out_path, index=False)
 
